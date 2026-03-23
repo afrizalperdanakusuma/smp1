@@ -1,402 +1,886 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keripik Usus - Rahasia Membuat Keripik Renyah Kiloan</title>
+    <title>Kriuk Nagih - Keripik Usus Premium Renyah Tahan Lama</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FDF9E7',
+                            100: '#F9F0C8',
+                            200: '#F4D99A',
+                            300: '#E8C264',
+                            400: '#D4AF37',
+                            500: '#C9A227',
+                            600: '#A8841F',
+                            700: '#866718',
+                            800: '#6B5216',
+                            900: '#594414'
+                        },
+                        dark: {
+                            900: '#0A0A0A',
+                            800: '#121212',
+                            700: '#1A1A1A',
+                            600: '#242424',
+                            500: '#2E2E2E'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
     <style>
+        :root {
+            --bg: #0A0A0A;
+            --fg: #FDF9E7;
+            --muted: #8A8A7A;
+            --accent: #D4AF37;
+            --card: #1A1A1A;
+            --border: #2E2E2E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f9fafb;
-            color: #111827;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
         }
-        .font-brutal {
-            font-weight: 900;
-            letter-spacing: -0.05em;
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
         }
-        .border-thick {
-            border-width: 3px;
+
+        /* Animated gradient background */
+        .hero-bg {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #0A0A0A 0%, #121212 100%);
         }
-        .bg-emerald {
-            background-color: #10B981;
+
+        /* Gold shimmer effect */
+        .gold-shimmer {
+            background: linear-gradient(
+                90deg,
+                #D4AF37 0%,
+                #F4D99A 25%,
+                #D4AF37 50%,
+                #F4D99A 75%,
+                #D4AF37 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
         }
-        .text-emerald {
-            color: #10B981;
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
         }
-        .border-emerald {
-            border-color: #10B981;
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
         }
-        .bg-white-custom {
-            background-color: #ffffff;
+
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
         }
-        .hidden-copy {
+
+        /* Pulse glow */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* CTA Button styles */
+        .cta-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #C9A227 50%, #A8841F 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .group:hover .hidden-copy {
+
+        .reveal.active {
             opacity: 1;
+            transform: translateY(0);
         }
-        .accordion-content {
+
+        /* Stagger children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-children.active > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-children.active > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-children.active > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-children.active > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-children.active > *:nth-child(5) { transition-delay: 0.5s; }
+
+        .stagger-children.active > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Decorative line */
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* Comparison table */
+        .comparison-row {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        /* FAQ accordion */
+        .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease-out;
+            transition: max-height 0.4s ease, padding 0.4s ease;
         }
-        .accordion-content.active {
+
+        .faq-answer.open {
             max-height: 500px;
+        }
+
+        /* Timer styling */
+        .timer-box {
+            background: linear-gradient(180deg, #1A1A1A 0%, #121212 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus states */
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid #D4AF37;
+            outline-offset: 2px;
         }
     </style>
 </head>
-<body class="antialiased">
-
-    <!-- Navbar -->
-    <nav class="border-b-3 border-emerald bg-white-custom py-4 px-6 sticky top-0 z-50">
-        <div class="max-w-3xl mx-auto flex justify-between items-center">
-            <div class="font-brutal text-xl text-emerald uppercase tracking-tighter">
-                Keripik Usus
+<body class="min-h-screen">
+    <!-- HERO SECTION -->
+    <section class="hero-bg min-h-screen flex flex-col justify-center px-4 py-12 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold-400/5 blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-gold-400/5 blur-3xl"></div>
+        
+        <div class="max-w-2xl mx-auto w-full text-center stagger-children" id="hero-content">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-400/30 bg-dark-700/50 mb-6 reveal">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                <span class="text-gold-300 text-sm font-medium">Promo Terbatas Bulan Ini</span>
             </div>
-            <a href="#offer" class="bg-emerald text-white px-6 py-2 font-bold uppercase border-2 border-black hover:bg-emerald-600 transition-colors">
-                Dapatkan Sekarang
-            </a>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 flex flex-col items-center text-center max-w-3xl mx-auto">
-        <span class="text-emerald font-bold uppercase tracking-widest mb-4 text-sm md:text-base">Kelas Digital Terbatas</span>
-        <h1 class="font-brutal text-4xl md:text-6xl mb-6 leading-tight">
-            Kenapa Keripik Ini Bisa Terlaris <br>
-            <span class="text-emerald">Di Pasar Sekarang?</span>
-        </h1>
-        <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl">
-            Banyak pemilik bisnis kuliner bingung cara bikin produk yang benar-benar <strong>enak renyah</strong> dan mampu <strong>jual kiloan</strong> dalam jumlah besar.
-        </p>
-        <div class="flex flex-col md:flex-row gap-4 w-full justify-center">
-            <a href="#offer" class="bg-emerald text-white px-8 py-4 font-bold text-lg uppercase border-2 border-black hover:bg-emerald-600 transition-colors w-full md:w-auto shadow-lg group relative">
-                Beli Sekarang
-                <span class="hidden-copy absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 whitespace-nowrap">
-                    🔒 Transaksi Aman
-                </span>
-            </a>
-            <a href="#problem" class="bg-white text-black px-8 py-4 font-bold text-lg uppercase border-2 border-black hover:bg-gray-100 transition-colors w-full md:w-auto shadow-lg">
-                Lihat Masalahnya
-            </a>
+            <!-- Main Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6 reveal">
+                Punya Usaha Kuliner dan <span class="gold-shimmer">Bingung Cari Produk Unggulan?</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-lg sm:text-xl text-gold-100/80 mb-8 leading-relaxed reveal">
+                Jualan keripik usus dengan margin untung 40-60% lebih mudah ketika produkmu digemari pelanggan dari kali pertama cobanya.
+            </p>
+
+            <!-- Product highlight -->
+            <div class="bg-dark-700/60 backdrop-blur border border-gold-400/20 rounded-2xl p-6 mb-8 card-hover reveal">
+                <div class="flex flex-col items-center gap-4">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-400/20 to-gold-600/20 flex items-center justify-center float-animation">
+                        <i data-lucide="flame" class="w-10 h-10 text-gold-400"></i>
+                    </div>
+                    <div class="text-center">
+                        <h2 class="font-display text-2xl font-bold text-gold-300 mb-2">Kriuk Nagih</h2>
+                        <p class="text-gold-100/70">Keripik Usus Premium Super Renyah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="reveal">
+                <a href="#order" class="cta-btn inline-flex items-center gap-3 px-8 py-4 rounded-xl text-dark-900 font-bold text-lg pulse-glow">
+                    <span>Pesan Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <p class="text-sm text-gold-100/60 mt-3">Stok terbatas, dikirim hari ini juga untuk pesanan sebelum 14:00 WIB</p>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-xs text-gold-100/60">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-gold-400/30 flex justify-center pt-2">
+                <div class="w-1 h-2 rounded-full bg-gold-400 animate-bounce"></div>
+            </div>
         </div>
     </section>
 
-    <!-- Problem Section -->
-    <section id="problem" class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h2 class="font-brutal text-3xl md:text-4xl mb-6 border-l-4 border-emerald pl-4">
-                    Masalah Umum Pemilik Keripik
+    <!-- PROBLEM SECTION -->
+    <section class="px-4 py-16 bg-dark-800">
+        <div class="max-w-2xl mx-auto">
+            <div class="reveal">
+                <p class="text-gold-400 font-medium mb-3 text-center">Suka atau Tidak, Ini Realitanya...</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-8">
+                    3 Masalah yang Sering Dikeluhkan Seller Keripik
                 </h2>
-                <ul class="space-y-4 text-gray-700 text-lg">
-                    <li class="flex items-start">
-                        <span class="text-emerald font-bold mr-2">01.</span>
-                        Keripik cepat lembek saat disentuh atau disimpan.
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-emerald font-bold mr-2">02.</span>
-                        Rasa kurang pas, kurang gurih atau kurus.
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-emerald font-bold mr-2">03.</span>
-                        Proses penggorengan ribet dan tidak efisien.
-                    </li>
-                </ul>
             </div>
-            <div class="relative">
-                <img src="https://picsum.photos/seed/kripikmasalah/600/400.jpg" alt="Keripik yang buruk" class="w-full h-auto border-2 border-black object-cover grayscale hover:grayscale-0 transition-all duration-500">
-                <div class="absolute -bottom-4 -right-4 bg-red-500 text-white font-bold px-4 py-2 border-2 border-black uppercase text-sm">
-                    Tidak Sesuai Harapan?
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Solution Section -->
-    <section id="solution" class="bg-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <div class="bg-white-custom border-2 border-black p-6 md:p-10 shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 right-0 bg-yellow-400 text-black font-bold px-4 py-1 border-b-2 border-l-2 border-black uppercase text-xs transform rotate-45 translate-x-4 -translate-y-4">
-                Solusi Terbukti
-            </div>
-            <h2 class="font-brutal text-3xl md:text-4xl mb-6">
-                Mari Bikin Keripik <span class="text-emerald">Usus</span>
-            </h2>
-            <p class="text-lg text-gray-800 mb-6">
-                Ini bukan sekadar resep masak biasa. Ini adalah <strong>Template Digital</strong> dan <strong>Video Course</strong> yang mengajarkan teknik presisi untuk menciptakan tekstur keripik yang luar biasa renyah dan awet.
-            </p>
-            <div class="bg-gray-100 p-4 border-2 border-black mb-6">
-                <h3 class="font-bold uppercase mb-2">Apa yang akan Anda pelajari?</h3>
-                <p class="text-sm">Teknik pemilihan bahan dasar, rasio rahasia bumbu, dan metode penggorengan yang menghasilkan hasil maksimal.</p>
-            </div>
-            <a href="#offer" class="bg-emerald text-white px-8 py-4 font-bold text-lg uppercase border-2 border-black hover:bg-emerald-600 transition-colors w-full text-center shadow-lg group relative">
-                Coba Sekarang
-                <span class="hidden-copy absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 whitespace-nowrap">
-                    🔒 Transaksi Aman
-                </span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Benefit Section -->
-    <section class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <h2 class="font-brutal text-3xl md:text-4xl mb-8 text-center">Keuntungan Menggunakan Metode Ini</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="border-2 border-black p-6 hover:bg-emerald-50 transition-colors">
-                <div class="text-4xl mb-4">🔥</div>
-                <h3 class="font-bold text-xl mb-2 uppercase">Tekstur Renyah</h3>
-                <p class="text-gray-600">Hasil akhir yang renyah di setiap gigitan, tidak mudah lembek.</p>
-            </div>
-            <div class="border-2 border-black p-6 hover:bg-emerald-50 transition-colors">
-                <div class="text-4xl mb-4">📦</div>
-                <h3 class="font-bold text-xl mb-2 uppercase">Bisa Kiloan</h3>
-                <p class="text-gray-600">Teknik produksi yang aman untuk volume tinggi tanpa mengurangi kualitas.</p>
-            </div>
-            <div class="border-2 border-black p-6 hover:bg-emerald-50 transition-colors">
-                <div class="text-4xl mb-4">💰</div>
-                <h3 class="font-bold text-xl mb-2 uppercase">Profit Tinggi</h3>
-                <p class="text-gray-600">Efisiensi bahan lebih baik, margin keuntungan meningkat signifikan.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonial Section -->
-    <section class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <h2 class="font-brutal text-3xl md:text-4xl mb-8 text-center">Apa Kata Mereka?</h2>
-        <div class="space-y-6">
-            <div class="border-2 border-gray-200 p-6">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 bg-gray-300 rounded-full border-2 border-black mr-4 flex items-center justify-center font-bold">AS</div>
-                    <div>
-                        <div class="font-bold">Agus Santoso</div>
-                        <div class="text-sm text-gray-500">Pemilik Warung Keripik</div>
+            <div class="space-y-4 stagger-children">
+                <!-- Problem 1 -->
+                <div class="bg-dark-700/50 border border-dark-500 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="droplets" class="w-5 h-5 text-red-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-100 mb-1">Produk Mudah Melempem</h3>
+                            <p class="text-sm text-gold-100/60">Tidak tahan lama, pelanggan komplain, reputasi bisnis jadi taruhannya.</p>
+                        </div>
                     </div>
                 </div>
-                <p class="text-gray-700 italic">"Awalnya ragu karena nama produknya unik, tapi setelah praktek pakai template ini, keripik jadi jauh lebih laku di warung saya. Teksturnya beneran beda."</p>
-            </div>
-            <div class="border-2 border-gray-200 p-6">
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 bg-gray-300 rounded-full border-2 border-black mr-4 flex items-center justify-center font-bold">SR</div>
-                    <div>
-                        <div class="font-bold">Siti Rahayu</div>
-                        <div class="text-sm text-gray-500">Reseller Online</div>
-                    </div>
-                </div>
-                <p class="text-gray-700 italic">"Bahan-bahannya mudah dicari di pasar lokal. Saya jual kemasan kecil dan besar, hasilnya konsisten. Mantap!"</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section class="bg-gray-50 border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <h2 class="font-brutal text-3xl md:text-4xl mb-8 text-center">Pertanyaan Umum</h2>
-        <div class="space-y-4">
-            <div class="border-2 border-black bg-white">
-                <button class="w-full text-left p-4 font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    Apakah ini cocok untuk pemula?
-                    <span class="text-emerald text-2xl">+</span>
-                </button>
-                <div class="accordion-content">
-                    <div class="p-4 text-gray-700 border-t-2 border-gray-100">
-                        Sangat cocok. Materi disusun langkah demi langkah, mulai dari dasar hingga teknik lanjutan.
+                <!-- Problem 2 -->
+                <div class="bg-dark-700/50 border border-dark-500 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="fuel" class="w-5 h-5 text-red-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-100 mb-1">Terlalu Berminyak</h3>
+                            <p class="text-sm text-gold-100/60">Kemasan belepotan, tangan customer lengket, kesan jadi murahan.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="border-2 border-black bg-white">
-                <button class="w-full text-left p-4 font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    Bahan apa saja yang dibutuhkan?
-                    <span class="text-emerald text-2xl">+</span>
-                </button>
-                <div class="accordion-content">
-                    <div class="p-4 text-gray-700 border-t-2 border-gray-100">
-                        Semua bahan dasar bisa ditemukan di pasar tradisional atau minimarket sekitar Anda. Kami jelaskan rincinya di dalam.
-                    </div>
-                </div>
-            </div>
-            <div class="border-2 border-black bg-white">
-                <button class="w-full text-left p-4 font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    Apakah bisa dijalankan di WordPress?
-                    <span class="text-emerald text-2xl">+</span>
-                </button>
-                <div class="accordion-content">
-                    <div class="p-4 text-gray-700 border-t-2 border-gray-100">
-                        <strong>Ya, tentu saja.</strong> Template yang kami berikan sangat fleksibel dan mudah diintegrasikan ke dalam platform WordPress Anda.
+
+                <!-- Problem 3 -->
+                <div class="bg-dark-700/50 border border-dark-500 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-5 h-5 text-red-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-100 mb-1">Belum Ada Produk Andalan</h3>
+                            <p class="text-sm text-gold-100/60">Jualan biasa-biasa saja, sulit dapat pelanggan repeat order yang loyal.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Guarantee Section -->
-    <section class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto text-center">
-        <div class="inline-block border-2 border-emerald bg-emerald-50 p-6 rounded-lg">
-            <div class="text-5xl mb-4">🛡️</div>
-            <h3 class="font-brutal text-2xl uppercase mb-2">Garansi Kerahasiaan</h3>
-            <p class="text-gray-700 max-w-lg mx-auto">
-                Kami menghargai privasi Anda. Data pribadi dan metode rahasia yang Anda pelajari tidak akan dibagikan ke pihak ketiga.
-            </p>
+    <!-- SOLUTION SECTION -->
+    <section class="px-4 py-16 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-800 via-dark-900 to-dark-900"></div>
+        <div class="max-w-2xl mx-auto relative">
+            <div class="reveal">
+                <div class="text-center mb-10">
+                    <p class="text-gold-400 font-medium mb-3">Kenapa Kriuk Nagih Beda?</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">
+                        Dibuat dengan Standar Kualitas Premium
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid gap-4 stagger-children">
+                <!-- Feature 1 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-200 mb-1">Super Renyah, Tidak Melempem</h3>
+                            <p class="text-sm text-gold-100/60">Digoreng dengan suhu dan waktu presisi, menghasilkan tekstur renyah yang tahan hingga 2 minggu dalam kemasan kedap udara.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="wind" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-200 mb-1">Tidak Berminyak, Praktis</h3>
+                            <p class="text-sm text-gold-100/60">Teknik penirisan khusus membuat keripik kering sempurna. Aman untuk kemasan, nyaman untuk customer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="leaf" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-200 mb-1">Tanpa Pengawet, Aman untuk Semua Usia</h3>
+                            <p class="text-sm text-gold-100/60">Bumbu rempah pilihan buatan sendiri. Bisa dikonsumsi anak-anak dengan tenang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-5 card-hover">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="utensils" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gold-200 mb-1">Cocok untuk Berbagai Moment</h3>
+                            <p class="text-sm text-gold-100/60">Temuan makan nasi, camilan santai, hingga stok di warung atau kedai kopi Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Scarcity Timer -->
-    <section class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto text-center">
-        <h2 class="font-brutal text-3xl md:text-4xl mb-4 uppercase">Penawaran Terbatas</h2>
-        <p class="text-gray-600 mb-6">Diskon harga spesial ini hanya berlaku selama waktu tersisa.</p>
-        <div class="flex justify-center gap-4 font-mono text-3xl md:text-5xl font-bold bg-black text-white p-4 rounded-lg border-2 border-emerald">
-            <div class="flex flex-col">
-                <span id="hours" class="text-emerald">00</span>
-                <span class="text-xs uppercase text-gray-400">Jam</span>
+    <!-- COMPARISON TABLE -->
+    <section class="px-4 py-16 bg-dark-800">
+        <div class="max-w-2xl mx-auto">
+            <div class="reveal">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-3">
+                    Bedanya dengan Keripik Biasa
+                </h2>
+                <p class="text-center text-gold-100/60 mb-8">Lihat sendiri perbandingannya</p>
             </div>
-            <span>:</span>
-            <div class="flex flex-col">
-                <span id="minutes" class="text-emerald">00</span>
-                <span class="text-xs uppercase text-gray-400">Menit</span>
-            </div>
-            <span>:</span>
-            <div class="flex flex-col">
-                <span id="seconds" class="text-emerald">00</span>
-                <span class="text-xs uppercase text-gray-400">Detik</span>
+
+            <div class="bg-dark-700/50 border border-gold-400/10 rounded-2xl overflow-hidden reveal">
+                <!-- Header -->
+                <div class="grid grid-cols-2 bg-gold-400/10">
+                    <div class="p-4 text-center font-semibold text-gold-300">Keripik Biasa</div>
+                    <div class="p-4 text-center font-semibold text-gold-400">Kriuk Nagih</div>
+                </div>
+
+                <!-- Rows -->
+                <div class="comparison-row grid grid-cols-2">
+                    <div class="p-4 text-center text-sm text-gold-100/60 flex items-center justify-center gap-2">
+                        <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                        Cepat melempem
+                    </div>
+                    <div class="p-4 text-center text-sm text-gold-100 flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+                        Tahan renyah 2 minggu
+                    </div>
+                </div>
+
+                <div class="comparison-row grid grid-cols-2">
+                    <div class="p-4 text-center text-sm text-gold-100/60 flex items-center justify-center gap-2">
+                        <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                        Berminyak
+                    </div>
+                    <div class="p-4 text-center text-sm text-gold-100 flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+                        Kering tidak berminyak
+                    </div>
+                </div>
+
+                <div class="comparison-row grid grid-cols-2">
+                    <div class="p-4 text-center text-sm text-gold-100/60 flex items-center justify-center gap-2">
+                        <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                        Bumbu instan
+                    </div>
+                    <div class="p-4 text-center text-sm text-gold-100 flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+                        Rempah buatan sendiri
+                    </div>
+                </div>
+
+                <div class="comparison-row grid grid-cols-2">
+                    <div class="p-4 text-center text-sm text-gold-100/60 flex items-center justify-center gap-2">
+                        <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                        Ada pengawet
+                    </div>
+                    <div class="p-4 text-center text-sm text-gold-100 flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+                        Tanpa pengawet
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2">
+                    <div class="p-4 text-center text-sm text-gold-100/60 flex items-center justify-center gap-2">
+                        <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                        Margin tipis
+                    </div>
+                    <div class="p-4 text-center text-sm text-gold-100 flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+                        Potensi margin 40-60%
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- WordPress Section -->
-    <section class="bg-gray-900 text-white p-6 md:p-12 max-w-3xl mx-auto">
-        <div class="flex flex-col md:flex-row items-center gap-8">
-            <div class="flex-1">
-                <h2 class="font-brutal text-3xl md:text-4xl mb-4">Integrasi Mudah di WordPress</h2>
-                <p class="text-gray-300 text-lg mb-6">
-                    Tidak perlu coding rumit. Template yang disertakan sudah siap pakai dan bisa di-upload langsung ke dashboard WordPress Anda.
+    <!-- TESTIMONIAL SECTION -->
+    <section class="px-4 py-16">
+        <div class="max-w-2xl mx-auto">
+            <div class="reveal">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-3">
+                    Kata Mereka yang Sudah Jualan
+                </h2>
+                <p class="text-center text-gold-100/60 mb-8">Testimoni langsung dari seller yang sudah membuktikan</p>
+            </div>
+
+            <div class="space-y-4 stagger-children">
+                <!-- Testimonial 1 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-6 card-hover">
+                    <div class="flex gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gold-100/80 mb-4 italic">"Awalnya iseng ambil 5 kg, sekarang tiap minggu restock 20 kg. Pelanggan di warung saya pada nagih terus. Yang paling senang, kemasan gak belepotan minyak."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center">
+                            <span class="font-semibold text-gold-300 text-sm">BH</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gold-200 text-sm">Bu Harti</p>
+                            <p class="text-xs text-gold-100/50">Pemilik Warung Makan, Semarang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-6 card-hover">
+                    <div class="flex gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gold-100/80 mb-4 italic">"Di jual online laku keras. Foto produknya bagus karena gak berminyak, review pelanggan pada positif. Dari 3 produk yang saya jual, Kriuk Nagih paling laris."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center">
+                            <span class="font-semibold text-gold-300 text-sm">AR</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gold-200 text-sm">Kak Rina</p>
+                            <p class="text-xs text-gold-100/50">Online Seller, Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl p-6 card-hover">
+                    <div class="flex gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gold-100/80 mb-4 italic">"Anak-anak di rumah suka banget, jadi saya tenang soal bahan-bahannya. Untuk kedai kopi saya, ini jadi camilan pelengkap yang cocok sama minuman hangat."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center">
+                            <span class="font-semibold text-gold-300 text-sm">MF</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gold-200 text-sm">Mas Fajar</p>
+                            <p class="text-xs text-gold-100/50">Pemilik Kedai Kopi, Bandung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCARCITY TIMER -->
+    <section class="px-4 py-12 bg-gradient-to-b from-dark-900 via-dark-800 to-dark-900">
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-dark-700/60 border border-gold-400/20 rounded-2xl p-6 text-center reveal">
+                <p class="text-gold-400 font-medium mb-2">Penawaran Spesial Berakhir Dalam</p>
+                
+                <!-- Timer -->
+                <div class="flex justify-center gap-3 mb-4">
+                    <div class="timer-box rounded-xl p-3 w-16">
+                        <div class="font-display text-2xl font-bold text-gold-300" id="hours">23</div>
+                        <div class="text-xs text-gold-100/50">Jam</div>
+                    </div>
+                    <div class="timer-box rounded-xl p-3 w-16">
+                        <div class="font-display text-2xl font-bold text-gold-300" id="minutes">59</div>
+                        <div class="text-xs text-gold-100/50">Menit</div>
+                    </div>
+                    <div class="timer-box rounded-xl p-3 w-16">
+                        <div class="font-display text-2xl font-bold text-gold-300" id="seconds">59</div>
+                        <div class="text-xs text-gold-100/50">Detik</div>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gold-100/60">Promo ini hanya berlaku untuk 50 pembeli pertama hari ini</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="order" class="px-4 py-16">
+        <div class="max-w-2xl mx-auto">
+            <div class="reveal">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-3">
+                    Investasi untuk Produk Unggulan Anda
+                </h2>
+                <p class="text-center text-gold-100/60 mb-8">Harga kiloan untuk kebutuhan usaha Anda</p>
+            </div>
+
+            <div class="bg-dark-700/60 border border-gold-400/30 rounded-2xl p-6 sm:p-8 reveal">
+                <!-- Badge -->
+                <div class="text-center mb-6">
+                    <span class="inline-block px-4 py-1 rounded-full bg-gold-400/20 text-gold-300 text-sm font-medium">
+                        Hemat Rp 20.000 per Kg
+                    </span>
+                </div>
+
+                <!-- Price -->
+                <div class="text-center mb-6">
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <span class="text-lg text-gold-100/50 line-through">Rp 60.000</span>
+                        <span class="font-display text-4xl sm:text-5xl font-bold text-gold-400">Rp 40.000</span>
+                    </div>
+                    <p class="text-gold-100/60">per kilogram</p>
+                </div>
+
+                <!-- What's included -->
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                        <span class="text-gold-100/80">Keripik usus premium 1 kg</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                        <span class="text-gold-100/80">Kemasan kedap udara berkualitas</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                        <span class="text-gold-100/80">Free ongkir area Jawa untuk min. 5 kg</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                        <span class="text-gold-100/80">Panduan tips jualan untuk seller baru</span>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="#" class="cta-btn w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-dark-900 font-bold text-lg">
+                    <span>Beli Sekarang</span>
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </a>
+                <p class="text-sm text-gold-100/60 mt-3 text-center">Pembayaran via Transfer Bank / E-Wallet / COD</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section class="px-4 py-16 bg-dark-800">
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-dark-700/40 border border-gold-400/20 rounded-2xl p-6 sm:p-8 text-center reveal">
+                <div class="w-16 h-16 rounded-2xl bg-gold-400/10 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-gold-400"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-gold-200 mb-3">Garansi Kepuasan</h3>
+                <p class="text-gold-100/70 leading-relaxed">
+                    Jika produk yang Anda terima tidak sesuai kualitas yang dijanjikan (melempem, berminyak, atau rusak), kami akan mengganti tanpa biaya tambahan. Cukup kirim foto produk, kami proses penggantian.
                 </p>
-                <ul class="space-y-2 text-gray-400">
-                    <li class="flex items-center"><span class="text-emerald mr-2">✓</span> Drag & Drop Friendly</li>
-                    <li class="flex items-center"><span class="text-emerald mr-2">✓</span> SEO Friendly Structure</li>
-                    <li class="flex items-center"><span class="text-emerald mr-2">✓</span> Mobile Responsive</li>
-                </ul>
-            </div>
-            <div class="flex-1">
-                <img src="https://picsum.photos/seed/wordpress/600/400.jpg" alt="Interface WordPress" class="w-full border-2 border-emerald rounded-lg">
             </div>
         </div>
     </section>
 
-    <!-- Offer Section -->
-    <section id="offer" class="bg-white-custom border-b-3 border-emerald p-6 md:p-12 max-w-3xl mx-auto">
-        <div class="bg-gray-50 border-2 border-black p-6 md:p-10 text-center relative">
-            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-emerald text-white px-6 py-2 border-2 border-black font-bold uppercase rotate-2">
-                Diskon Spesial
-            </div>
-            
-            <h2 class="font-brutal text-3xl md:text-5xl mb-2">Dapatkan Keripik Usus</h2>
-            <p class="text-gray-600 mb-8">Template Digital + Video Course</p>
-
-            <div class="flex justify-center items-center gap-4 mb-8">
-                <span class="text-gray-400 line-through text-2xl">Rp 60.000</span>
-                <span class="bg-emerald text-white text-4xl font-bold px-4 py-2 border-2 border-black rounded">
-                    Rp 40.000
-                </span>
+    <!-- FAQ SECTION -->
+    <section class="px-4 py-16">
+        <div class="max-w-2xl mx-auto">
+            <div class="reveal">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-8">
+                    Pertanyaan yang Sering Ditanyakan
+                </h2>
             </div>
 
-            <ul class="text-left max-w-sm mx-auto space-y-3 mb-8 bg-white p-4 border-2 border-gray-200">
-                <li class="flex items-center"><span class="text-emerald font-bold mr-2">✓</span> Akses Selamanya</li>
-                <li class="flex items-center"><span class="text-emerald font-bold mr-2">✓</span> Support via Email</li>
-                <li class="flex items-center"><span class="text-emerald font-bold mr-2">✓</span> Bahan Baku Terdaftar</li>
-                <li class="flex items-center"><span class="text-emerald font-bold mr-2">✓</span> Revisi Konten</li>
-            </ul>
+            <div class="space-y-3 stagger-children" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gold-200">Minimal order berapa kilogram?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <p class="text-gold-100/70 pb-5">Minimal order adalah 1 kilogram. Untuk order di atas 5 kg, Anda mendapat gratis ongkir area Jawa. Kami juga menyediakan harga khusus untuk pembelian grosir di atas 10 kg.</p>
+                    </div>
+                </div>
 
-            <a href="#" class="bg-emerald text-white px-10 py-5 font-bold text-xl uppercase border-2 border-black hover:bg-emerald-600 transition-colors w-full inline-block shadow-xl group relative">
-                Beli Sekarang
-                <span class="hidden-copy absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 whitespace-nowrap">
-                    🔒 Transaksi Aman
-                </span>
-            </a>
-            <p class="text-xs text-gray-500 mt-4">Pembayaran aman via QRIS & Transfer Bank.</p>
+                <!-- FAQ 2 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gold-200">Berapa lama ketahanan produk?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <p class="text-gold-100/70 pb-5">Dalam kemasan kedap udara, Kriuk Nagih tahan hingga 2 minggu di suhu ruang. Untuk hasil terbaik, simpan di tempat kering dan hindari paparan sinar matahari langsung.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gold-200">Apakah aman untuk anak-anak?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <p class="text-gold-100/70 pb-5">Ya, Kriuk Nagih dibuat tanpa pengawet dan menggunakan bumbu rempah alami. Cocok dikonsumsi anak-anak usia 3 tahun ke atas. Tidak terlalu pedas, rasa gurih yang disukai semua kalangan.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gold-200">Bagaimana sistem pengirimannya?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <p class="text-gold-100/70 pb-5">Pengiriman via JNE/J&T/SiCepat. Untuk area Semarang dan sekitarnya tersedia layanan antar same day. Pesanan yang masuk sebelum 14:00 WIB akan dikirim di hari yang sama.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="bg-dark-700/40 border border-gold-400/10 rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gold-200">Bisa private label untuk brand saya?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <p class="text-gold-100/70 pb-5">Bisa. Untuk order minimal 20 kg, kami sediakan layanan private label dengan kemasan custom nama brand Anda. Hubungi kami untuk diskusi lebih lanjut mengenai desain dan biaya tambahan.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="bg-black text-white p-6 md:p-12 max-w-3xl mx-auto text-center">
-        <h2 class="font-brutal text-3xl md:text-4xl mb-6">Siap Bikin Bisnis Kuliner Lebih Besar?</h2>
-        <p class="text-gray-400 mb-8 max-w-lg mx-auto">
-            Jangan biarkan ide terbaikmu hanya menjadi ide. Ambil langkah sekarang dan mulai produksi keripik yang benar-benar laku.
-        </p>
-        <a href="#offer" class="bg-emerald text-white px-8 py-4 font-bold text-lg uppercase border-2 border-white hover:bg-emerald-600 transition-colors w-full md:w-auto inline-block group relative">
-            Ambil Sekarang
-            <span class="hidden-copy absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 whitespace-nowrap">
-                🔒 Transaksi Aman
-            </span>
-        </a>
+    <!-- FINAL CTA -->
+    <section class="px-4 py-16 bg-gradient-to-b from-dark-900 to-dark-800">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="reveal">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">
+                    Siap Punya Produk Andalan yang <span class="gold-shimmer">Laris Manis?</span>
+                </h2>
+                <p class="text-gold-100/70 mb-8">
+                    Bergabung dengan ratusan seller yang sudah merasakan kemudahan jualan dengan produk berkualitas.
+                </p>
+
+                <a href="#order" class="cta-btn inline-flex items-center gap-3 px-10 py-4 rounded-xl text-dark-900 font-bold text-lg pulse-glow">
+                    <span>Pesan Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <p class="text-sm text-gold-100/60 mt-3">Stok terbatas setiap harinya, pesan sekarang sebelum kehabisan</p>
+            </div>
+        </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t-3 border-emerald p-6 max-w-3xl mx-auto text-center">
-        <div class="font-brutal text-emerald text-xl mb-4 uppercase">Keripik Usus</div>
-        <p class="text-sm text-gray-500 mb-4">
-            &copy; 2023 Keripik Usus Digital. All rights reserved.
-        </p>
-        <div class="flex justify-center gap-4 text-xs text-gray-400">
-            <a href="#" class="hover:text-emerald">Kebijakan Privasi</a>
-            <a href="#" class="hover:text-emerald">Syarat & Ketentuan</a>
+    <!-- FOOTER -->
+    <footer class="px-4 py-8 border-t border-dark-600">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="font-display text-xl font-bold text-gold-400 mb-2">Kriuk Nagih</div>
+            <p class="text-sm text-gold-100/50 mb-4">Keripik Usus Premium Super Renyah</p>
+            <div class="flex justify-center gap-4 mb-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-dark-600 flex items-center justify-center hover:bg-gold-400/20 transition-colors" aria-label="WhatsApp">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-gold-400"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-dark-600 flex items-center justify-center hover:bg-gold-400/20 transition-colors" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5 text-gold-400"></i>
+                </a>
+            </div>
+            <p class="text-xs text-gold-100/40">Jl. Pemuda No. 123, Semarang, Jawa Tengah</p>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script>
-        // Countdown Timer Logic
-        function startTimer(duration, displayHours, displayMinutes, displaySeconds) {
-            var timer = duration, hours, minutes, seconds;
-            setInterval(function () {
-                hours = parseInt(timer / 3600, 10);
-                minutes = parseInt((timer % 3600) / 60, 10);
-                seconds = parseInt(timer % 60, 10);
+        // Initialize Lucide icons
+        lucide.createIcons();
 
-                hours = hours < 10 ? "0" + hours : hours;
-                minutes = minutes < 10 ? "0" + minutes : minutes;
-                seconds = seconds < 10 ? "0" + seconds : seconds;
+        // Scroll reveal animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
 
-                displayHours.textContent = hours;
-                displayMinutes.textContent = minutes;
-                displaySeconds.textContent = seconds;
-
-                if (--timer < 0) {
-                    timer = duration;
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
                 }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal, .stagger-children').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Initial hero animation
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('hero-content').classList.add('active');
+            }, 100);
+        });
+
+        // Countdown timer
+        function startTimer() {
+            let hours = 23;
+            let minutes = 59;
+            let seconds = 59;
+
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if (!hoursEl || !minutesEl || !secondsEl) return;
+
+            setInterval(() => {
+                seconds--;
+
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                }
+
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                }
+
+                if (hours < 0) {
+                    hours = 23;
+                    minutes = 59;
+                    seconds = 59;
+                }
+
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minutesEl.textContent = minutes.toString().padStart(2, '0');
+                secondsEl.textContent = seconds.toString().padStart(2, '0');
             }, 1000);
         }
 
-        window.onload = function () {
-            // 24 hours countdown (example)
-            var twentyFourHours = 60 * 60 * 24;
-            var displayHours = document.querySelector('#hours');
-            var displayMinutes = document.querySelector('#minutes');
-            var displaySeconds = document.querySelector('#seconds');
-            startTimer(twentyFourHours, displayHours, displayMinutes, displaySeconds);
-        };
+        startTimer();
 
-        // FAQ Toggle Logic
+        // FAQ toggle
         function toggleFaq(button) {
-            const content = button.nextElementSibling;
-            const icon = button.querySelector('span:last-child');
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('[data-lucide="chevron-down"]');
             
-            // Close others (optional, keeping it simple here)
-            // document.querySelectorAll('.accordion-content').forEach(c => {
-            //     if (c !== content) c.classList.remove('active');
-            // });
-            // document.querySelectorAll('button span:last-child').forEach(i => {
-            //     if (i !== icon) i.textContent = '+';
-            // });
+            // Close other FAQs
+            document.querySelectorAll('.faq-answer').forEach(el => {
+                if (el !== answer) {
+                    el.classList.remove('open');
+                    el.previousElementSibling.querySelector('[data-lucide="chevron-down"]').style.transform = 'rotate(0deg)';
+                }
+            });
 
-            content.classList.toggle('active');
-            if (content.classList.contains('active')) {
-                icon.textContent = '-';
+            // Toggle current FAQ
+            answer.classList.toggle('open');
+            
+            if (answer.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
             } else {
-                icon.textContent = '+';
+                icon.style.transform = 'rotate(0deg)';
             }
         }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>
